@@ -1,8 +1,9 @@
 import { CreateUser } from '@application/use-cases/user/create-user';
 import { DeleteUser } from '@application/use-cases/user/delete-user';
+import { ListAllUsers } from '@application/use-cases/user/list-all-users';
 import { CreateUserBody } from '@infra/http/dtos/create-user-body';
 import { UserViewModel } from '@infra/http/view-models/user-view-model';
-import { Body, Controller, Post, Delete, Param } from '@nestjs/common';
+import { Body, Controller, Post, Delete, Param, Get } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse, ApiParam } from '@nestjs/swagger';
 
 @ApiTags('users')
@@ -11,7 +12,19 @@ export class UserController {
   constructor(
     private createUser: CreateUser,
     private deleteUser: DeleteUser,
+    private listAllUsers: ListAllUsers,
   ) {}
+
+  @ApiOperation({ summary: 'Listar todos os usuários' })
+  @ApiResponse({
+    status: 200,
+    description: 'Lista de usuários retornada com sucesso',
+  })
+  @Get()
+  async findAll() {
+    const { users } = await this.listAllUsers.execute();
+    return { users: users.map(UserViewModel.toHTTP) };
+  }
 
   @ApiOperation({ summary: 'Criar um novo usuário' })
   @ApiResponse({ status: 201, description: 'Usuário criado com sucesso' })

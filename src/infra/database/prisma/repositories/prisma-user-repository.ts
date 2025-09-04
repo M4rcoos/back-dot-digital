@@ -60,4 +60,21 @@ export class PrismaUserRepository implements UserRepository {
       where: { id: user.id },
     });
   }
+
+  async findAll(): Promise<User[]> {
+    const users = await this.prisma.user.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
+
+    return users.map(
+      (user) =>
+        new User({
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          createdAt: user.createdAt,
+          updatedAt: user.updatedAt,
+        }),
+    );
+  }
 }

@@ -20,6 +20,7 @@ import { DeleteClass } from '@application/use-cases/class/delete-class';
 // Casos de uso de usuários
 import { CreateUser } from '@application/use-cases/user/create-user';
 import { DeleteUser } from '@application/use-cases/user/delete-user';
+import { ListAllUsers } from '@application/use-cases/user/list-all-users';
 
 // Casos de uso de matrículas
 import { EnrollUser } from '@application/use-cases/enrollment/enroll-user';
@@ -53,6 +54,7 @@ import { ThemeController } from './http/controller/theme/theme-controller';
     // Casos de uso de usuários
     CreateUser,
     DeleteUser,
+    ListAllUsers,
 
     // Casos de uso de matrículas
     EnrollUser,
