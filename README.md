@@ -4,14 +4,14 @@ API para gerenciamento de cursos, turmas e matrículas da DOT Digital.
 
 ## Descrição
 
-Este projeto é uma API RESTful desenvolvida com NestJS para gerenciar cursos, turmas, usuários e matrículas da DOT Digital. A API permite criar, atualizar, deletar e consultar cursos, turmas, usuários e matrículas.
+Este projeto é uma API RESTful desenvolvida com NestJS para gerenciar cursos, turmas, usuários e matrículas. A API permite criar, atualizar, deletar e consultar cursos, turmas, usuários e matrículas.
 
 ## Tecnologias Utilizadas
 
 - NestJS
 - TypeScript
 - Prisma ORM
-- PostgreSQL
+- Mysql
 - Docker
 - Swagger
 
@@ -21,14 +21,13 @@ Este projeto é uma API RESTful desenvolvida com NestJS para gerenciar cursos, t
 - npm ou yarn
 - Docker e Docker Compose
 
+# OBS: esse projeto tem duas maneiras de rodar a api, no env voce tem duas conexão com banco 1 é para iniciar api e conectar com docker e a outra pra iniciar api e conectar localhost!
 ## Instalação
 
 ### Método 1: Usando Docker (Recomendado)
 
-1. Clone o repositório:
-
+1. Extraia a pasta se tiver em ZIP
 ```bash
-git clone https://github.com/seu-usuario/backend-dot-digital.git
 cd backend-dot-digital
 ```
 
@@ -40,21 +39,17 @@ docker-compose up -d
 
 Isso iniciará automaticamente:
 
-- Banco de dados PostgreSQL na porta 5432
-- API NestJS na porta 3000
+- Banco de dados Mysql na porta 3306
+- API NestJS na porta 3333
+- Execute as migrações do Prisma (dentro do container)
+- Executar a sedds e criar alguns dados no banco!
 
-3. Execute as migrações do Prisma (dentro do container):
-
-```bash
-docker exec dot_digital_api yarn prisma migrate dev
-```
 
 ### Método 2: Instalação Local
 
-1. Clone o repositório:
+1. Abra o projeto descompactado
 
 ```bash
-git clone https://github.com/M4rcoos/backend-dot-group.git
 cd backend-dot-digital
 ```
 
@@ -105,6 +100,7 @@ O projeto segue uma arquitetura limpa (Clean Architecture) com as seguintes cama
 - `GET /courses/:id` - Buscar curso por ID
 - `GET /courses` - Listar cursos disponíveis (com filtros opcionais)
 
+
 ### Turmas
 
 - `POST /classes` - Criar uma nova turma
@@ -112,19 +108,27 @@ O projeto segue uma arquitetura limpa (Clean Architecture) com as seguintes cama
 - `DELETE /classes/:classeId/courses/courseId` - Deletar uma turma
 
 ### Usuários
-
+- `GET /users` - Listar usuarios
 - `POST /users` - Criar um novo usuário
 - `DELETE /users/:id` - Deletar um usuário
 
 ### Matrículas
 
 - `POST /enrollments` - Matricular um usuário em uma turma
-- `GET /enrollments/user/:userId` - Listar matrículas de um usuário
+- `GET /enrollments/user/:email` - Listar Matriculas do usuario
+
+### Temas
+
+- `GET /themes` - Listar temas
 
 ## Testes
 
 Para executar os testes:
+## Fiz testes somente nas entidades, por conta do tempo e prazo, mais demonstrei que tenho conhecimento em testes unitários!
 
 ```bash
 yarn test
 ```
+
+# Quero agradecer a oportunidade de participar do processo, algumas coisas ficou faltando, mais demonstrei o maximo meu conhecimento em organização, arquitetura e raciocinio lógico!
+
