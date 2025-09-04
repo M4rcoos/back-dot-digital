@@ -6,11 +6,11 @@ async function main() {
   // 1. Cria temas (first)
   await prisma.theme.createMany({
     data: [
-      { id: '1', name: 'Tecnologia' },
-      { id: '2', name: 'Inovação' },
-      { id: '3', name: 'Marketing' },
-      { id: '4', name: 'Empreendedorismo' },
-      { id: '5', name: 'Agro' },
+      { id: 'b36c3a55-82b8-4ac4-93df-96b9f8475d1d', name: 'Tecnologia' },
+      { id: 'db1cf44e-df38-44ee-8e09-9889ec79a3f5', name: 'Inovação' },
+      { id: 'a9cb58de-bf8c-4b42-9a6a-4c631a376af8', name: 'Marketing' },
+      { id: '278ef4bb-92cd-4f8a-a7a8-7c8d6f569c7e', name: 'Empreendedorismo' },
+      { id: '7d38d88c-d9d7-4db2-a4d5-b17ad9a94b19', name: 'Agro' },
     ],
     skipDuplicates: true,
   });
@@ -25,7 +25,8 @@ async function main() {
     data: {
       title: 'Java Avançado',
       description: 'Aprenda Java em profundidade, do básico ao avançado.',
-      imageUrl: 'https://example.com/java.jpg',
+      imageUrl:
+        'https://img.freepik.com/fotos-gratis/web-template-website-design-concept_53876-125608.jpg',
     },
   });
 
@@ -34,7 +35,8 @@ async function main() {
       title: 'Marketing Digital',
       description:
         'Táticas modernas de marketing online para alavancar seu negócio.',
-      imageUrl: 'https://example.com/marketing.jpg',
+      imageUrl:
+        'https://img.freepik.com/fotos-gratis/web-template-website-design-concept_53876-125608.jpg',
     },
   });
 

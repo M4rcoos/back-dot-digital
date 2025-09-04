@@ -1,16 +1,20 @@
 import { Injectable } from '@nestjs/common';
-import { Course } from '@application/entities/course/course-entities';
 import { CourseRepository } from '@application/repositories/course/course-repository';
 import { ClassRepository } from '@application/repositories/class/class-repository';
 import { Class } from '@application/entities/class/class-entities';
+import { CourseWithClassesDTO } from '@infra/http/dtos/find-course-with-class';
 
 interface FindAvailableCoursesRequest {
   title?: string;
   themes?: string[];
 }
+interface CourseWithClasses {
+  course: CourseWithClassesDTO;
+  classes: Class[];
+}
 
 interface FindAvailableCoursesResponse {
-  courses: Course[];
+  courses: CourseWithClasses[];
 }
 
 @Injectable()
@@ -27,30 +31,39 @@ export class FindAvailableCourses {
 
     let availableClasses: Class[];
 
-    //filtro de busca cursos disponivel
-    if (title) {
+    if (title && themes?.length) {
+      availableClasses =
+        await this.classRepository.findAvailableClassesByTitleAndThemes(
+          title,
+          themes,
+        );
+    } else if (title) {
       availableClasses =
         await this.classRepository.findAvailableClassesByTitle(title);
-    } else if (themes && themes.length > 0) {
+    } else if (themes?.length) {
       availableClasses =
         await this.classRepository.findAvailableClassesByThemes(themes);
     } else {
-      console.log('caiu aqui');
       availableClasses = await this.classRepository.findAvailableClasses();
     }
 
-    const courseIds = [
-      ...new Set(availableClasses.map((course) => course.courseId)),
-    ];
-    const courses: Course[] = [];
+    // agrupar classes por cursoId
+    const courseMap = new Map<string, { course: any; classes: Class[] }>();
 
-    for (const courseId of courseIds) {
-      const course = await this.courseRepository.findById(courseId);
-      if (course) {
-        courses.push(course);
+    for (const cls of availableClasses) {
+      let course = courseMap.get(cls.courseId)?.course;
+
+      if (!course) {
+        course = await this.courseRepository.findById(cls.courseId);
+        if (!course) continue;
+        courseMap.set(cls.courseId, { course, classes: [] });
       }
+
+      courseMap.get(cls.courseId).classes.push(cls);
     }
 
-    return { courses };
+    return {
+      courses: Array.from(courseMap.values()),
+    };
   }
 }

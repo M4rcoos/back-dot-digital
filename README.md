@@ -83,7 +83,7 @@ yarn start:dev
 A documentação da API está disponível através do Swagger UI. Após iniciar a aplicação, acesse:
 
 ```
-http://localhost:3333/api || http://localhost:3001/api
+http://localhost:3333/api 
 ```
 
 ## Estrutura do Projeto

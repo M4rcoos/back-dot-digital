@@ -6,7 +6,9 @@ export class CourseViewModel {
       id: course.id,
       title: course.title,
       description: course.description,
-      themes: course.themes,
+      themes: course.themes.map(
+        (t) => (typeof t === 'string' ? { id: t, name: t } : t), // aqui você ajusta
+      ),
       imageUrl: course.imageUrl,
     };
   }

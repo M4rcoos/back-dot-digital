@@ -12,5 +12,9 @@ export abstract class ClassRepository {
   abstract findAvailableClasses(): Promise<Class[]>;
   abstract findAvailableClassesByTitle(title: string): Promise<Class[]>;
   abstract findAvailableClassesByThemes(themes: string[]): Promise<Class[]>;
+  abstract findAvailableClassesByTitleAndThemes(
+    title: string,
+    themes: string[],
+  ): Promise<Class[]>;
   abstract findAvailableClassById(classId: string): Promise<Class>;
 }

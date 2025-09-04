@@ -55,9 +55,25 @@ export class PrismaClassRepository implements ClassRepository {
   }
 
   async findAvailableClasses(): Promise<Class[]> {
+    console.log('opa');
     const classes = await this.prisma.class.findMany({
       where: { status: 'DISPONIVEL' },
+      include: {
+        course: {
+          include: {
+            themes: {
+              include: {
+                theme: true,
+              },
+            },
+          },
+        },
+      },
     });
+    console.log(
+      '🚀 ~ PrismaClassRepository ~ findAvailableClasses ~ classes:',
+      classes.map((c) => c.course.themes.map((t) => t.theme)),
+    );
 
     return classes.map(PrismaClassMapper.toDomain);
   }
@@ -89,7 +105,11 @@ export class PrismaClassRepository implements ClassRepository {
     return classes.map(PrismaClassMapper.toDomain);
   }
 
-  async findAvailableClassesByThemes(themes: string[]): Promise<Class[]> {
+  async findAvailableClassesByThemes(
+    themeIds: string[] | string,
+  ): Promise<Class[]> {
+    const idsArray = Array.isArray(themeIds) ? themeIds : [themeIds];
+
     const classes = await this.prisma.class.findMany({
       where: {
         status: 'DISPONIVEL',
@@ -97,8 +117,8 @@ export class PrismaClassRepository implements ClassRepository {
           themes: {
             some: {
               theme: {
-                name: {
-                  in: themes,
+                id: {
+                  in: idsArray,
                 },
               },
             },
@@ -110,7 +130,47 @@ export class PrismaClassRepository implements ClassRepository {
           include: {
             themes: {
               include: {
-                theme: true, // traz os nomes dos temas
+                theme: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    return classes.map(PrismaClassMapper.toDomain);
+  }
+
+  async findAvailableClassesByTitleAndThemes(
+    title: string,
+    themes: string[] | string,
+  ): Promise<Class[]> {
+    const idsArray = Array.isArray(themes) ? themes : [themes];
+
+    const classes = await this.prisma.class.findMany({
+      where: {
+        status: 'DISPONIVEL',
+        course: {
+          title: {
+            contains: title,
+          },
+          themes: {
+            some: {
+              theme: {
+                id: {
+                  in: idsArray,
+                },
+              },
+            },
+          },
+        },
+      },
+      include: {
+        course: {
+          include: {
+            themes: {
+              include: {
+                theme: true,
               },
             },
           },

@@ -8,6 +8,8 @@ import { UserRepository } from '@application/repositories/user/user-repository';
 import { PrismaUserRepository } from './prisma/repositories/prisma-user-repository';
 import { EnrollmentRepository } from '@application/repositories/enrollment/enrollment-repository';
 import { PrismaEnrollmentRepository } from './prisma/repositories/prisma-enrollment-repository';
+import { ThemeRepository } from '@application/repositories/theme/theme-repository';
+import { PrismaThemeRepository } from './prisma/repositories/prisma-themes-repository';
 
 @Module({
   providers: [
@@ -28,7 +30,17 @@ import { PrismaEnrollmentRepository } from './prisma/repositories/prisma-enrollm
       provide: EnrollmentRepository,
       useClass: PrismaEnrollmentRepository,
     },
+    {
+      provide: ThemeRepository,
+      useClass: PrismaThemeRepository,
+    },
   ],
-  exports: [CourseRepository, ClassRepository, UserRepository, EnrollmentRepository],
+  exports: [
+    CourseRepository,
+    ClassRepository,
+    UserRepository,
+    EnrollmentRepository,
+    ThemeRepository,
+  ],
 })
 export class DataBaseModule {}

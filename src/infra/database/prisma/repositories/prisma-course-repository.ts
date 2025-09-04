@@ -8,31 +8,19 @@ export class PrismaCourseRepository implements CourseRepository {
   constructor(private prisma: PrismaService) {}
 
   async create(course: Course): Promise<void> {
-    // Para cada tema, garantir que ele existe (upsert)
-    for (const theme of course.themes) {
-      await this.prisma.theme.upsert({
-        where: { id: theme.id },
-        update: {}, // nada para atualizar
-        create: {
-          name: theme.name,
-        },
-      });
-    }
-
-    // Agora pode criar o curso e associar os temas
     await this.prisma.course.create({
       data: {
         id: course.id,
         title: course.title,
         description: course.description,
-        themes: {
-          create: course.themes.map((theme) => ({
-            theme: { connect: { name: theme.name } },
-          })),
-        },
         imageUrl: course.imageUrl,
         createdAt: course.createdAt,
         updatedAt: course.updatedAt,
+        themes: {
+          create: course.themes.map((themeId) => ({
+            theme: { connect: { id: themeId } },
+          })),
+        },
       },
     });
   }
@@ -51,16 +39,16 @@ export class PrismaCourseRepository implements CourseRepository {
 
     if (!courseRaw) return null;
 
-    const themes = courseRaw.themes.map((courseTheme) => ({
-      id: courseTheme.theme.id,
-      name: courseTheme.theme.name,
+    const themes = courseRaw.themes.map((ct) => ({
+      id: ct.theme.id,
+      name: ct.theme.name,
     }));
 
     return new Course(
       {
         title: courseRaw.title,
         description: courseRaw.description,
-        themes,
+        themes: themes.map((t) => t.name),
         imageUrl: courseRaw.imageUrl,
         createdAt: courseRaw.createdAt,
         updatedAt: courseRaw.updatedAt,

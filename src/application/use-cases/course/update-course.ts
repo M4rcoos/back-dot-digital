@@ -6,13 +6,8 @@ interface UpdateCourseRequest {
   id: string;
   title?: string;
   description?: string;
-  themes: Theme[];
+  themes: string[];
   imageUrl?: string;
-}
-
-interface Theme {
-  id: string;
-  name: string;
 }
 
 interface UpdateCourseResponse {

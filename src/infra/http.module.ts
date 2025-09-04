@@ -25,6 +25,9 @@ import { DeleteUser } from '@application/use-cases/user/delete-user';
 import { EnrollUser } from '@application/use-cases/enrollment/enroll-user';
 import { ListUserEnrollments } from '@application/use-cases/enrollment/list-user-enrollments';
 
+//Casos de uso de themas
+import { ListTheme } from '@application/use-cases/theme/list-all-themes-use-case';
+import { ThemeController } from './http/controller/theme/theme-controller';
 @Module({
   imports: [DataBaseModule],
   controllers: [
@@ -32,6 +35,7 @@ import { ListUserEnrollments } from '@application/use-cases/enrollment/list-user
     ClassController,
     UserController,
     EnrollmentController,
+    ThemeController,
   ],
   providers: [
     // Casos de uso de cursos
@@ -40,19 +44,22 @@ import { ListUserEnrollments } from '@application/use-cases/enrollment/list-user
     DeleteCourse,
     FindCourseById,
     FindAvailableCourses,
-    
+
     // Casos de uso de turmas
     CreateClass,
     UpdateClass,
     DeleteClass,
-    
+
     // Casos de uso de usuários
     CreateUser,
     DeleteUser,
-    
+
     // Casos de uso de matrículas
     EnrollUser,
     ListUserEnrollments,
+
+    //Casos de uso theme
+    ListTheme,
   ],
 })
 export class httpModule {}

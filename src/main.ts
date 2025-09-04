@@ -22,12 +22,13 @@ async function bootstrap() {
     .addTag('classes', 'Operações relacionadas a turmas')
     .addTag('users', 'Operações relacionadas a usuários')
     .addTag('enrollments', 'Operações relacionadas a matrículas')
+    .addTag('theme', 'Operações relacionadas a temas')
+
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
   console.log('Swagger disponível em http://localhost:3333/api');
   await app.listen(process.env.PORT ?? 3333);
-  console.log('🚀 ~ BACKEND NA PORTA:', process.env.PORT);
 }
 bootstrap();

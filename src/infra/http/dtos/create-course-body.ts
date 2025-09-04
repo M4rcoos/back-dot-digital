@@ -1,6 +1,5 @@
-import { IsArray, IsEnum, IsNotEmpty, IsString } from 'class-validator';
+import { IsArray, IsNotEmpty, IsString, IsUUID } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { CourseTheme } from '../enum/theme';
 
 export class CreateCourseDto {
   @ApiProperty({
@@ -21,14 +20,16 @@ export class CreateCourseDto {
 
   @ApiProperty({
     description: 'Temas do curso',
-    enum: CourseTheme,
     isArray: true,
-    example: [CourseTheme.INOVACAO, CourseTheme.TECNOLOGIA],
+    example: [
+      '278ef4bb-92cd-4f8a-a7a8-7c8d6f569c7e',
+      'a9cb58de-bf8c-4b42-9a6a-4c631a376af8',
+    ],
   })
   @IsNotEmpty()
   @IsArray()
-  @IsEnum(CourseTheme, { each: true })
-  themes: CourseTheme[];
+  @IsUUID('4', { each: true })
+  themes: string[];
 
   @ApiProperty({
     description: 'URL da imagem do curso',

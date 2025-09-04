@@ -24,7 +24,6 @@ import {
 } from '@nestjs/swagger';
 import { UpdateCourseBody } from '@infra/http/dtos/update-course';
 import { CreateCourseDto } from '@infra/http/dtos/create-course-body';
-import { Theme } from '@application/entities/course/course-entities';
 
 @ApiTags('courses')
 @Controller('courses')
@@ -42,14 +41,7 @@ export class CourseController {
   @ApiResponse({ status: 400, description: 'Dados inválidos' })
   @Post()
   async create(@Body() body: CreateCourseDto) {
-    const themes: Theme[] = body.themes.map((themeName) => ({
-      id: themeName.toLowerCase(), // Exemplo: se id é a string lowercase do enum
-      name: themeName,
-    }));
-    const { course } = await this.createCourse.execute({
-      ...body,
-      themes,
-    });
+    const { course } = await this.createCourse.execute(body);
     return { course: CourseViewModel.toHTTP(course) };
   }
 
@@ -109,6 +101,23 @@ export class CourseController {
       title,
       themes,
     });
-    return { courses: courses.map(CourseViewModel.toHTTP) };
+    return {
+      courses: courses.map((course) => ({
+        id: course.course.id,
+        title: course.course.title,
+        description: course.course.description,
+        imageUrl: course.course.imageUrl,
+        themes: course.course.themes.map((t) => t),
+        classes: course.classes.map((cls) => ({
+          id: cls.id,
+          title: cls.title,
+          description: cls.description,
+          vacancies: cls.vacancies,
+          status: cls.status,
+          startDate: cls.startDate,
+          endDate: cls.endDate,
+        })),
+      })),
+    };
   }
 }

@@ -1,15 +1,10 @@
 import { BadRequestException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-
-export interface Theme {
-  id: string;
-  name: string;
-}
-
+//faltou colocar a prop class aqui, pela falta de tempo eu listo classes com cursos relacionados que estão
 export interface CourseProps {
   title: string;
   description: string;
-  themes: Theme[]; // Agora é um array de objetos Theme
+  themes: string[];
   imageUrl: string;
   createdAt: Date;
   updatedAt?: Date;
@@ -57,11 +52,11 @@ export class Course {
     this.updateTimestamp();
   }
 
-  public get themes(): Theme[] {
+  public get themes(): string[] {
     return this.props.themes;
   }
 
-  public set themes(themes: Theme[]) {
+  public set themes(themes: string[]) {
     this.validateThemes(themes);
     this.props.themes = themes;
     this.updateTimestamp();

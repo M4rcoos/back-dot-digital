@@ -29,12 +29,12 @@ export class EnrollmentController {
   }
 
   @ApiOperation({ summary: 'Listar matrículas de um usuário' })
-  @ApiParam({ name: 'userId', description: 'ID do usuário' })
+  @ApiParam({ name: 'email', description: 'Email do usuario' })
   @ApiResponse({ status: 200, description: 'Lista de matrículas do usuário' })
   @ApiResponse({ status: 404, description: 'Usuário não encontrado' })
-  @Get('user/:userId')
-  async listByUser(@Param('userId') userId: string) {
-    const { enrollments } = await this.listUserEnrollments.execute({ userId });
+  @Get('user/:email')
+  async listByUser(@Param('email') email: string) {
+    const { enrollments } = await this.listUserEnrollments.execute({ email });
 
     return {
       enrollments: enrollments.map(EnrollmentWithCourseInfoViewModel.toHTTP),

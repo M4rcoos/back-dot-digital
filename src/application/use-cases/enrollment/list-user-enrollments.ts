@@ -3,7 +3,7 @@ import { EnrollmentRepository } from '@application/repositories/enrollment/enrol
 import { UserRepository } from '@application/repositories/user/user-repository';
 
 interface ListUserEnrollmentsRequest {
-  userId: string;
+  email: string;
 }
 
 export interface EnrollmentWithCourseInfo {
@@ -30,20 +30,20 @@ export class ListUserEnrollments {
   async execute(
     request: ListUserEnrollmentsRequest,
   ): Promise<ListUserEnrollmentsResponse> {
-    const { userId } = request;
+    const { email } = request;
 
     // Verifica se o usuário existe
-    const user = await this.userRepository.findById(userId);
+    const user = await this.userRepository.findByEmail(email);
     if (!user) {
       throw new NotFoundException('Usuário não encontrado');
     }
 
     // Busca as matrículas com includes de turma e curso
     const enrollments =
-      await this.enrollmentRepository.findWithClassAndCourseByUserId(userId);
+      await this.enrollmentRepository.findWithClassAndCourseByUserId(user.id);
 
     const enrollmentsWithInfo: EnrollmentWithCourseInfo[] = enrollments
-      .filter((enrollment) => enrollment.class?.course) // garante que o include veio
+      .filter((enrollment) => enrollment.class?.course)
       .map((enrollment) => ({
         enrollmentId: enrollment.id,
         classId: enrollment.class!.id,

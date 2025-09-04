@@ -2,15 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { Course } from '@application/entities/course/course-entities';
 import { CourseRepository } from '@application/repositories/course/course-repository';
 
-interface Theme {
-  id: string;
-  name: string;
-}
-
 interface CreateCourseRequest {
   title: string;
   description: string;
-  themes: Theme[];
+  themes: string[];
   imageUrl: string;
 }
 interface CreateCourseResponse {
@@ -23,7 +18,6 @@ export class CreateCourse {
 
   async execute(request: CreateCourseRequest): Promise<CreateCourseResponse> {
     const { title, description, themes, imageUrl } = request;
-
     const course = new Course({
       title,
       description,
