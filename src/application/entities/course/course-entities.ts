@@ -1,6 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-//faltou colocar a prop class aqui, pela falta de tempo eu listo classes com cursos relacionados que estão
 export interface CourseProps {
   title: string;
   description: string;
